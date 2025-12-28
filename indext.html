@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedro Morais - Futuristic Portfolio</title>
+<!-- Fonte futurista -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;font-family:'Arial',sans-serif;background:#01010F;overflow-x:hidden;}
+canvas{position:fixed;top:0;left:0;z-index:0;}
+
+/* Cursor Futurista */
+body{cursor:none;}
+#cursor{
+  position:absolute;
+  width:20px; height:20px;
+  border:2px solid #0ff;
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  mix-blend-mode:screen;
+  transition: width 0.1s ease, height 0.1s ease, background 0.2s ease;
+}
+
+/* Header */
+header{
+  position:relative;
+  z-index:1;
+  text-align:center;
+  padding:80px 20px 40px 20px;
+  color:#0ff;
+}
+header h1{
+  font-family:'Orbitron', sans-serif;
+  font-size:60px;
+  letter-spacing:8px;
+  animation: glow 2s infinite alternate;
+  text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 30px #0ff;
+}
+header p{
+  font-size:24px;
+  color:#0ff;
+  text-shadow:0 0 10px #0ff;
+}
+@keyframes glow{
+  0%{text-shadow:0 0 10px #0ff,0 0 20px #0ff,0 0 30px #0ff;}
+  100%{text-shadow:0 0 20px #0ff,0 0 40px #0ff,0 0 60px #0ff;}
+}
+
+/* Seções */
+section{
+  position:relative;
+  z-index:1;
+  max-width:90%;
+  margin:40px auto;
+  color:#fff;
+  padding:30px;
+  background:rgba(0,0,20,0.6);
+  border-left:4px solid #0ff;
+  border-radius:10px;
+  backdrop-filter:blur(10px);
+  transition: transform 0.5s, box-shadow 0.5s;
+}
+section:hover{
+  transform:scale(1.02);
+  box-shadow:0 0 30px #0ff,0 0 60px #0ff;
+}
+
+/* Botões */
+button{
+  background:none;
+  border:2px solid #0ff;
+  padding:10px 20px;
+  color:#0ff;
+  font-size:16px;
+  cursor:pointer;
+  border-radius:5px;
+  transition:0.3s;
+}
+button:hover{
+  background:#0ff;
+  color:#01010F;
+  box-shadow:0 0 20px #0ff,0 0 40px #0ff;
+}
+
+/* Rodapé */
+footer{
+  text-align:center;
+  padding:40px 20px;
+  color:#0ff;
+  text-shadow:0 0 5px #0ff,0 0 10px #0ff;
+  position:relative;
+  z-index:1;
+}
+footer a{color:#0ff;text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<!-- Canvas de partículas e grid 3D -->
+<canvas id="bg"></canvas>
+
+<!-- Cursor Futurista -->
+<div id="cursor"></div>
+
+<!-- Header -->
+<header>
+  <h1>Pedro Morais</h1>
+  <p>Desenvolvedor</p>
+</header>
+
+<!-- Sobre -->
+<section>
+  <h2>Sobre Mim</h2>
+  <p>Sou um desenvolvedor apaixonado por tecnologia e design futurista. Gosto de criar experiências interativas que impressionem os usuários.</p>
+</section>
+
+<!-- Habilidades -->
+<section>
+  <h2>Habilidades</h2>
+  <ul>
+    <li>HTML5, CSS3, JavaScript (ES6+)</li>
+    <li>React, Node.js, Express</li>
+    <li>Animações e UX/UI interativas</li>
+    <li>Criação de sites futuristas e responsivos</li>
+  </ul>
+</section>
+
+<!-- Contato -->
+<section>
+  <h2>Contato</h2>
+  <p>Email: <a href="mailto:pp.oliveiramorais10@gmail.com">pp.oliveiramorais10@gmail.com</a></p>
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/pedroomr/" target="_blank">pedroomr</a></p>
+  <button onclick="window.location='mailto:pp.oliveiramorais10@gmail.com'">Enviar Email</button>
+</section>
+
+<!-- Rodapé -->
+<footer>
+  &copy; 2025 Pedro Morais - Todos os direitos reservados
+</footer>
+
+<script>
+// ===== Cursor =====
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX+'px';
+  cursor.style.top = e.clientY+'px';
+});
+document.addEventListener('touchmove', e=>{
+  cursor.style.left = e.touches[0].clientX+'px';
+  cursor.style.top = e.touches[0].clientY+'px';
+});
+
+// ===== Canvas Partículas e Grid =====
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+
+const particles = [];
+for(let i=0;i<200;i++){
+  particles.push({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    r:Math.random()*2+1,
+    dx:(Math.random()-0.5)*0.5,
+    dy:(Math.random()-0.5)*0.5,
+    hue:Math.random()*360
+  });
+}
+
+// Linhas Grid 3D
+const lines = [];
+for(let i=0;i<40;i++){
+  lines.push({x1:Math.random()*w,y1:Math.random()*h,x2:Math.random()*w,y2:Math.random()*h});
+}
+
+function draw(){
+  ctx.clearRect(0,0,w,h);
+
+  // Grid lines
+  ctx.strokeStyle='rgba(0,255,255,0.05)';
+  ctx.lineWidth=1;
+  lines.forEach(l=>{
+    l.y1+=0.3; l.y2+=0.3;
+    if(l.y1>h) l.y1=0; if(l.y2>h) l.y2=0;
+    ctx.beginPath();
+    ctx.moveTo(l.x1,l.y1);
+    ctx.lineTo(l.x2,l.y2);
+    ctx.stroke();
+  });
+
+  // Partículas
+  particles.forEach(p=>{
+    p.x += p.dx;
+    p.y += p.dy;
+    if(p.x<0)p.x=w;
+    if(p.x>w)p.x=0;
+    if(p.y<0)p.y=h;
+    if(p.y>h)p.y=0;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`hsla(${p.hue},80%,70%,0.7)`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(draw);
+}
+draw();
+
+window.addEventListener('resize',()=>{w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight;});
+</script>
+</body>
+</html>
